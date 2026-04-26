@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدیق فیبرکس - آن لائن اسٹور</title>
+  <style>
+    body {margin:0;font-family:sans-serif;background:#f4f4f4}
+    header {background:#111;color:#fff;padding:15px;text-align:center;font-size:24px}
+    nav {display:flex;justify-content:space-between;align-items:center;background:#222;color:#fff;padding:10px 20px}
+    nav a {color:#fff;text-decoration:none;margin:0 10px}
+    .cart {cursor:pointer}
+    .hero {background:#000;color:#fff;text-align:center;padding:50px 20px;font-size:28px}
+    .products {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:20px}
+    .card {background:#fff;border-radius:12px;padding:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+    .card img {width:100%;border-radius:10px}
+    button {padding:10px 15px;border:none;background:#000;color:#fff;border-radius:6px;cursor:pointer}
+    .cart-box {position:fixed;top:0;right:0;width:300px;height:100%;background:#fff;box-shadow:-2px 0 10px rgba(0,0,0,0.3);padding:20px;display:none;overflow:auto}
+    .cart-box h2 {text-align:center}
+    .item {border-bottom:1px solid #ccc;padding:10px 0}
+    .checkout {background:green;margin-top:10px;width:100%}
+  </style>
+</head>
+<body><header>صدیق فیبرکس</header><nav>
+  <div>
+    <a href="#">ہوم</a>
+    <a href="#">پروڈکٹس</a>
+  </div>
+  <div class="cart" onclick="toggleCart()">🛒 کارٹ (<span id="count">0</span>)</div>
+</nav><div class="hero">پریمیم ٹوپیاں اور کپڑے</div><section class="products" id="products"></section><div class="cart-box" id="cartBox">
+  <h2>آپ کا کارٹ</h2>
+  <div id="cartItems"></div>
+  <h3 id="total">کل: 0 روپے</h3>
+  <button class="checkout" onclick="checkout()">WhatsApp پر آرڈر کریں</button>
+</div><script>
+const products = [
+  {name:"ٹوپی",price:500,img:"https://via.placeholder.com/200"},
+  {name:"کپڑے",price:2000,img:"https://via.placeholder.com/200"}
+];
+
+let cart = [];
+
+function loadProducts(){
+  const container = document.getElementById("products");
+  products.forEach((p,i)=>{
+    container.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>${p.price} روپے</p>
+        <button onclick="addToCart(${i})">کارٹ میں شامل کریں</button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(index){
+  cart.push(products[index]);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("count").innerText = cart.length;
+  let items="";
+  let total=0;
+  cart.forEach(item=>{
+    items += `<div class='item'>${item.name} - ${item.price}</div>`;
+    total += item.price;
+  });
+  document.getElementById("cartItems").innerHTML = items;
+  document.getElementById("total").innerText = "کل: "+total+" روپے";
+}
+
+function toggleCart(){
+  const box = document.getElementById("cartBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function checkout(){
+  let text = "آرڈر:%0A";
+  cart.forEach(item=>{
+    text += item.name+" - "+item.price+" روپے%0A";
+  });
+  window.open("https://wa.me/923000000000?text="+text);
+}
+
+loadProducts();
+</script></body>
+</html>
